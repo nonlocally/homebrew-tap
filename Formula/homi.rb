@@ -1,7 +1,14 @@
 class Homi < Formula
   desc "Persistent agent identities, messaging, and execution"
   homepage "https://github.com/nonlocally/HOMI"
-  url "https://github.com/nonlocally/HOMI/releases/download/v0.5.1/homi-0.5.1.tar.gz"
+  # The repository is private: GitHub's API serves the homi-0.5.1.tar.gz release
+  # asset only to a token that can read it, supplied as HOMEBREW_GITHUB_API_TOKEN.
+  url "https://api.github.com/repos/nonlocally/HOMI/releases/assets/586747896",
+      headers: [
+        "Accept: application/octet-stream",
+        "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
+      ]
+  version "0.5.1"
   sha256 "adb8b898a5e9bf62d505c5b8d4ea674839e2d08619caac7c5805b5ba97b26135"
   license "MIT"
 

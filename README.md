@@ -3,7 +3,13 @@
 Homebrew formula for [HOMI](https://github.com/nonlocally/HOMI): persistent agent
 identities, messaging, and execution.
 
+This tap and HOMI are private. Installing requires a GitHub login that can read
+`nonlocally/HOMI`: Git uses it to clone the tap, and Homebrew uses it as
+`HOMEBREW_GITHUB_API_TOKEN` to download the release.
+
 ```sh
+gh auth setup-git
+export HOMEBREW_GITHUB_API_TOKEN="$(gh auth token)"
 brew install nonlocally/tap/homi
 homi setup
 homi doctor
