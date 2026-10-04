@@ -1,15 +1,8 @@
-class Homi < Formula
+class Com8 < Formula
   desc "Persistent agent identities, messaging, and execution"
-  homepage "https://github.com/nonlocally/HOMI"
-  # The repository is private: GitHub's API serves the homi-0.5.1.tar.gz release
-  # asset only to a token that can read it, supplied as HOMEBREW_GITHUB_API_TOKEN.
-  url "https://api.github.com/repos/nonlocally/HOMI/releases/assets/586747896",
-      headers: [
-        "Accept: application/octet-stream",
-        "Authorization: Bearer #{ENV.fetch("HOMEBREW_GITHUB_API_TOKEN", "")}",
-      ]
-  version "0.5.1"
-  sha256 "adb8b898a5e9bf62d505c5b8d4ea674839e2d08619caac7c5805b5ba97b26135"
+  homepage "https://github.com/nonlocally/com8"
+  url "https://github.com/nonlocally/com8/releases/download/v0.6.0/com8-0.6.0.tar.gz"
+  sha256 "c51ee8fc1bee05657004b1b8e985ffbf4166c34a724e145524505c3139f3ab8d"
   license "MIT"
 
   depends_on "bash"
@@ -33,7 +26,7 @@ class Homi < Formula
     # Homebrew moves metafiles out of libexec when the prefix has none.
     # Expose the license at the prefix while retaining the immutable runtime.
     prefix.install_symlink libexec/"LICENSE"
-    (bin/"homi").write_env_script libexec/"bin/homi",
+    (bin/"com8").write_env_script libexec/"bin/com8",
       PATH: "#{Formula["node"].opt_bin}:#{Formula["python@3.14"].opt_bin}:#{Formula["bash"].opt_bin}:$PATH"
     (bin/"communicate").write_env_script libexec/"bin/communicate",
       PATH: "#{Formula["node"].opt_bin}:#{Formula["python@3.14"].opt_bin}:#{Formula["bash"].opt_bin}:$PATH"
@@ -42,23 +35,23 @@ class Homi < Formula
   def caveats
     <<~EOS
       Choose your clients and optional workstation tools:
-        homi setup
-        homi doctor
+        com8 setup
+        com8 doctor
 
       Preview an explicit selection, including missing dependencies:
-        homi setup --install-missing --claude --codex --terminal --mesh --dry-run
+        com8 setup --install-missing --claude --codex --terminal --mesh --dry-run
       Replace --dry-run with --yes to apply it. Add --ghostty on macOS if wanted.
 
       To enable the persistent local daemon:
-        homi setup --service
+        com8 setup --service
 
       Terminal and mesh profiles are optional. Preview before applying:
-        homi profile preview --terminal --mesh
+        com8 profile preview --terminal --mesh
 
       Guided setup offers missing selected tools and clients. Login is a separate choice.
       Selected clients include tmux for agent seats; terminal configuration remains optional.
       Terminal shortcuts work from zsh or Bash; your interactive and login shells stay unchanged.
-      Existing clients are not implicitly upgraded; HOMI uninstall keeps third-party packages.
+      Existing clients are not implicitly upgraded; COM8 uninstall keeps third-party packages.
       Installing or upgrading this formula does not replace your terminal configuration.
     EOS
   end
@@ -69,12 +62,12 @@ class Homi < Formula
     JSON.parse((libexec/"release.json").read).fetch("files").each do |name, sha|
       assert_equal sha, Digest::SHA256.file(libexec/name).hexdigest
     end
-    assert_match "0.5.1", shell_output("#{bin}/homi version")
-    assert_match "bus", shell_output("#{bin}/homi --help")
+    assert_match "0.6.0", shell_output("#{bin}/com8 version")
+    assert_match "bus", shell_output("#{bin}/com8 --help")
     ENV["HOME"] = testpath
     ENV["COMMUNICATE_DATA"] = testpath/"data"
     ENV["COMM_STATE"] = testpath/"state"
-    system bin/"homi", "setup", "--no-clients", "--dry-run"
+    system bin/"com8", "setup", "--no-clients", "--dry-run"
     refute_path_exists testpath/"data"
   end
 end
