@@ -1,8 +1,8 @@
 class Com8 < Formula
   desc "Persistent agent identities, messaging, and execution"
   homepage "https://github.com/nonlocally/com8"
-  url "https://github.com/nonlocally/com8/releases/download/v0.6.0/com8-0.6.0.tar.gz"
-  sha256 "c51ee8fc1bee05657004b1b8e985ffbf4166c34a724e145524505c3139f3ab8d"
+  url "https://github.com/nonlocally/com8/releases/download/v0.6.1/com8-0.6.1.tar.gz"
+  sha256 "99cbdd7f9cbd8db0042d5891cbf7c3488430a547d62a78293704b140f49cd053"
   license "MIT"
 
   depends_on "bash"
@@ -62,7 +62,7 @@ class Com8 < Formula
     JSON.parse((libexec/"release.json").read).fetch("files").each do |name, sha|
       assert_equal sha, Digest::SHA256.file(libexec/name).hexdigest
     end
-    assert_match "0.6.0", shell_output("#{bin}/com8 version")
+    assert_match "0.6.1", shell_output("#{bin}/com8 version")
     assert_match "bus", shell_output("#{bin}/com8 --help")
     ENV["HOME"] = testpath
     ENV["COMMUNICATE_DATA"] = testpath/"data"
