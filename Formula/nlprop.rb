@@ -3,8 +3,8 @@ class Nlprop < Formula
 
   desc "Ephemeral GPU and CPU compute CLI for Nonlocally Propagator"
   homepage "https://docs.nonlocally.org/propagator/"
-  url "https://github.com/nonlocally/agent-plugins/archive/refs/tags/v0.10.0.tar.gz"
-  sha256 "573542b30a8510a485010813d91292d5385ee28d3d5a3eadb4db845f097e952d"
+  url "https://github.com/nonlocally/agent-plugins/archive/refs/tags/v0.11.0.tar.gz"
+  sha256 "37e3ef45c3b36e05ef6a4716436c6a03d312d4d71da020b46773f73c6b821ad2"
   # nonlocally/agent-plugins does not currently declare an SPDX LICENSE file;
   # update this to the SPDX identifier (e.g. "MIT") if/when one is added upstream.
   license :cannot_represent
